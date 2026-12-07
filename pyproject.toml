@@ -49,18 +49,18 @@ build-backend = "setuptools.build_meta"
 
 [dependency-groups]
 dev = [
-    "black>=26.5.1",
+    "black>=26.10.1",
     "boto3>=1.43.40",
     "botocore[crt]>=1.43.40",
-    "codespell>=2.4.2",
-    "conllu>=6.0.0",
+    "codespell>=2.4.3",
+    "conllu>=6.1.0",
     "coverage>=7.15.0",
     "coveralls>=4.1.0",
     "guppy3",
-    "mypy>=2.1.0",
-    "mypy-extensions>=1.1.0",
-    "pylint>=4.0.6",
-    "pytest>=9.1.1",
+    "mypy>=2.4.1",
+    "mypy-extensions>=1.2.0",
+    "pylint>=4.0.9",
+    "pytest>=9.2.0",
     "sphinx==8.2.3",
     "sphinx-rtd-theme==3.0.2",
 ]
