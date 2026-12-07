@@ -27,7 +27,6 @@ jobs:
         uses: astral-sh/setup-uv@v8.2.0
         with:
           python-version: ${{ matrix.py }}
-          enable-cache: true
       - name: Install Dependencies
         run: |
           uv sync --locked --all-extras --dev
@@ -53,7 +52,6 @@ jobs:
         uses: astral-sh/setup-uv@v8.2.0
         with:
           python-version: '3.15'
-          enable-cache: true
       - name: Install Dependencies
         run: |
           uv sync --locked --all-extras --dev
@@ -77,7 +75,6 @@ jobs:
         uses: astral-sh/setup-uv@v8.2.0
         with:
           python-version: ${{ matrix.py }}
-          enable-cache: true
       - name: Run
         run: |
           uv sync --locked --all-extras --dev
