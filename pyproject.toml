@@ -5,7 +5,7 @@ description = "Read and manipulate CoNLL files"
 license = "MIT"
 keywords = ["nlp", "conllu", "conll", "universal dependencies"]
 readme = "README.md"
-requires-python = "~=3.14"
+requires-python = ">=3.14"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
