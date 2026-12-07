@@ -275,7 +275,7 @@ _compact_token_fields: dict[str, Optional[FieldDescriptor]] = {
 }
 
 
-class Sentence(shared.Sentence[Token]):
+class Sentence(shared.Sentence[Token]):  # pylint: disable=abstract-method
     """
     A sentence in a CoNLL-U file. A sentence consists of several components.
 
