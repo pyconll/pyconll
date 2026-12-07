@@ -20,19 +20,19 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       matrix:
-        py: ['3.14']
+        py: ['3.14', '3.15']
     steps:
       - uses: actions/checkout@v6
       - name: Install uv
         uses: astral-sh/setup-uv@v8.2.0
         with:
-          python-version: '3.14'
+          python-version: ${{ matrix.py }}
       - name: Install Dependencies
         run: |
           uv sync --locked --all-extras --dev
       - name: Run tests
         run: |
-          uv run make coveragetest
+          make coveragetest
       - name: Publish to coveralls.io
         run: |
           uv run coveralls --service=github
@@ -51,7 +51,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v8.2.0
         with:
-          python-version: '3.14'
+          python-version: '3.15'
       - name: Install Dependencies
         run: |
           uv sync --locked --all-extras --dev
@@ -61,18 +61,21 @@ jobs:
           key: int-corpora-cache-${{ hashFiles('tests/int/corpora.py') }}
       - name: Run
         run: |
-          uv run make inttest VERSIONS=2.18
+          make inttest VERSIONS=2.18
 
   lint:
     name: Lint
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        py: ['3.14', '3.15']
     steps:
       - uses: actions/checkout@v6
       - name: Install uv
         uses: astral-sh/setup-uv@v8.2.0
         with:
-          python-version: '3.14'
+          python-version: ${{ matrix.py }}
       - name: Run
         run: |
           uv sync --locked --all-extras --dev
-          uv run make lint
+          make lint

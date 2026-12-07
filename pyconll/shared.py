@@ -7,11 +7,15 @@ from typing import Optional, OrderedDict
 from pyconll.schema import AbstractSentence
 
 
-class Sentence[T](AbstractSentence[T]):
+class Sentence[T](AbstractSentence[T]):  # pylint: disable=abstract-method
     """
     A very basic sentence type that can be used for most use cases. It simply stores the metadata
     and tokens in the order they were received. It can be used as a base level for other sentence
     implementations which want to add additional operations on top of this very common logic.
+
+    Include a temporary pylint disable annotation since the slots cannot be properly annotated
+    technically without a breaking change in the API of AbstractSentence to specify the storage
+    types
     """
 
     __slots__ = ("meta", "tokens")
