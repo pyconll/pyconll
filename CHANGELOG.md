@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [4.1.2] - 2026-12-06
+### Changed
+- Relax `requires-python` from `~=3.14` to `>=3.14`, and validate Python 3.15 in CI.
+- Add UD 2.18 and 2.19 to the integration test corpora, and fix the recorded fixture hash for UD 2.17.
+- Update development dependencies and GitHub Actions versions, including fixes for Dependabot alerts.
+- Makefile targets now run through `uv run --locked`, and `inttest` and `quickinttest` require an explicit `VERSIONS` argument.
+- Update the LICENSE copyright notice.
+
 ## [4.1.1] - 2026-07-04
 ### Changed
 - More accurate type hints on write_sentence and write_corpus.
