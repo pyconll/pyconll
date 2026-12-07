@@ -68,6 +68,12 @@ _REGION = "us-east-1"
 # and is on a path toward more flexibility and robustness.
 corpora = [
     CorporaRegistration(
+        "2.19",
+        AwsS3Object(bucket=_BUCKET, key="ud-treebanks-v2.19.tgz", region=_REGION),
+        "f1f1f4974df9cc9bbe05d90004f80396ee1819d6a8479c51e8a598ef1ebac346",
+        "25c752df46ee5aa25e04f593a3afc0239fd73e98a21d5c787f6c16a0d9a1eacb",
+    ),
+    CorporaRegistration(
         "2.18",
         AwsS3Object(bucket=_BUCKET, key="ud-treebanks-v2.18.tgz", region=_REGION),
         "a93fe8520bc4c5ff34670d9a93a5a7689c018c1e59643fa27e03036717841b8a",

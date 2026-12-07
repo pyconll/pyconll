@@ -61,7 +61,7 @@ jobs:
           key: int-corpora-cache-${{ hashFiles('tests/int/corpora.py') }}
       - name: Run
         run: |
-          make inttest VERSIONS=2.18
+          make inttest VERSIONS=2.19
 
   lint:
     name: Lint
