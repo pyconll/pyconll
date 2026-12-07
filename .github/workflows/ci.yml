@@ -32,7 +32,7 @@ jobs:
           uv sync --locked --all-extras --dev
       - name: Run tests
         run: |
-          uv run make coveragetest
+          make coveragetest
       - name: Publish to coveralls.io
         run: |
           uv run coveralls --service=github
@@ -61,7 +61,7 @@ jobs:
           key: int-corpora-cache-${{ hashFiles('tests/int/corpora.py') }}
       - name: Run
         run: |
-          uv run make inttest VERSIONS=2.18
+          make inttest VERSIONS=2.18
 
   lint:
     name: Lint
@@ -78,4 +78,4 @@ jobs:
       - name: Run
         run: |
           uv sync --locked --all-extras --dev
-          uv run make lint
+          make lint

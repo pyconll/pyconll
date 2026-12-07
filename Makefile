@@ -1,8 +1,6 @@
 .PHONY: format lint test coveragetest inttest quickinttest datatest build clean hooks
 
-# Locally: plain `uv run`. In CI: `--locked` errors if uv.lock is out of date
-# with pyproject.toml instead of silently relocking.
-UV_RUN ?= uv run $(if $(filter true,$(CI)),--locked)
+UV_RUN = uv run --locked
 
 # Format python files in place, outputs error code if there are changes
 format:

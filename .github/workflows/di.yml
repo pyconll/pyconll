@@ -30,4 +30,4 @@ jobs:
           key: di-corpora-artifacts-${{ hashFiles('tests/int/corpora.py') }}
       - name: Run
         run: |
-          uv run make datatest
+          make datatest
