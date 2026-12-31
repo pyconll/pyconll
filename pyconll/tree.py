@@ -292,18 +292,31 @@ def _create_tree_helper[K, I](
         to_id: Callable that transforms a token into its id.
         children_tokens: A dictionary from token id to children tokens.
 
-    Returns:
-        A Tree constructed given the sentence structure.
+    Raises:
+        ValueError: If a token points back to an ancestor on its path.
     """
-    try:
-        tokens = children_tokens[to_id(node)]
-    except KeyError:
-        tokens = []
+    # Each iterator resumes at the next sibling when we return to its parent.
+    root_id = to_id(node)
+    active = {root_id}
+    stack = [(root_id, iter(children_tokens.get(root_id, [])))]
+    while stack:
+        parent_id, children = stack[-1]
+        try:
+            token = next(children)
+        except StopIteration:
+            stack.pop()
+            active.remove(parent_id)
+            if stack:
+                builder.move_to_parent()
+            continue
 
-    for token in tokens:
+        token_id = to_id(token)
+        if token_id in active:
+            raise ValueError("Dependency cycle in token tree.")
+
         builder.add_child(data=token, move=True)
-        _create_tree_helper(builder, token, to_id, children_tokens)
-        builder.move_to_parent()
+        active.add(token_id)
+        stack.append((token_id, iter(children_tokens.get(token_id, []))))
 
 
 def from_tokens[K, I](
@@ -325,6 +338,9 @@ def from_tokens[K, I](
         to_head: The mapper from the token to the id of its parent.
         skip: The optional guard to skip certain tokens that may not participate in the Tree
             structure.
+
+    Raises:
+        ValueError: If there is not exactly one root or a reachable dependency cycle.
     """
     children_tokens: dict[I, list[K]] = {}
 
