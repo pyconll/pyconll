@@ -156,9 +156,11 @@ class _TokenIdComparer:
 
         first_cmp = _TokenIdComparer._cmp_individual_ids(self_split_1, other_split_1)
 
-        return first_cmp < 0 or (
-            first_cmp == 0 and _TokenIdComparer._cmp_individual_ids(self_split_2, other_split_2)
-        )
+        if first_cmp != 0:
+            return first_cmp < 0
+
+        # A multi-word token precedes its first word, e.g. 2-3 before 2.
+        return _TokenIdComparer._cmp_individual_ids(self_split_2, other_split_2) > 0
 
 
 @tokenspec(slots=True, gen_repr=True)

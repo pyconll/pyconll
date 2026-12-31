@@ -520,6 +520,15 @@ def test_deps_sort_order_mwt(conllu_format: ConlluFormat):
     assert conll == formatted_line
 
 
+def test_deps_mwt_stable_round_trip(conllu_format: ConlluFormat):
+    """A range must stay before its first token on repeated serialization."""
+    deps = "2-3:nmod|2:nsubj|2.1:obj|2.10:dep|10:conj"
+    line = f"11\tgave\tgive\tVERB\t_\t_\t0\troot\t{deps}\t_"
+    for _ in range(2):
+        line = conllu_format.serialize_token(conllu_format.parse_token(line))
+        assert line.split("\t")[8] == deps
+
+
 def test_deps_sort_order_double_digits(conllu_format: ConlluFormat):
     """
     Test that enhanced dependencies are sorted via numeric index and not string.
