@@ -5,6 +5,7 @@ These tests verify Tree and TreeBuilder functionality independent of any
 specific format like CoNLL-U.
 """
 
+import sys
 from typing import NamedTuple
 
 import pytest
@@ -207,6 +208,29 @@ def test_cannot_remove_out_of_range():
 
     with pytest.raises(IndexError):
         builder.remove_child(5)
+
+
+def test_from_tokens_deep_branch_followed_by_sibling():
+    """A long chain should not exhaust the Python stack or lose its siblings."""
+    depth = sys.getrecursionlimit() + 10
+    tokens = list(range(1, depth + 2))
+    root = from_tokens(tokens, 0, lambda t: t, lambda t: 1 if t > depth else t - 1)
+
+    assert [child.data for child in root] == [2, depth + 1]
+    node = root
+    for token in range(2, depth + 1):
+        child = node[0]
+        assert child.data == token
+        assert child.parent is node
+        node = child
+    assert not node
+
+
+def test_from_tokens_repeated_ancestor():
+    """A reachable cycle in malformed input should terminate with an error."""
+    tokens = [(1, 0), (2, 1), (1, 2)]
+    with pytest.raises(ValueError, match="cycle"):
+        from_tokens(tokens, 0, lambda t: t[0], lambda t: t[1])
 
 
 def test_from_tokens_multiple_root_tokens():
